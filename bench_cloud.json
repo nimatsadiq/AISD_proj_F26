@@ -1,0 +1,41 @@
+{
+  "target": "http://localhost",
+  "requests_per_endpoint": 200,
+  "results": [
+    {
+      "endpoint": "/health",
+      "requests": 200,
+      "p50_ms": 1.4,
+      "p95_ms": 1.5,
+      "p99_ms": 2.0,
+      "max_ms": 2.3,
+      "mean_ms": 1.4
+    },
+    {
+      "endpoint": "/warnings",
+      "requests": 200,
+      "p50_ms": 1.5,
+      "p95_ms": 1.6,
+      "p99_ms": 2.5,
+      "max_ms": 2.5,
+      "mean_ms": 1.5
+    },
+    {
+      "endpoint": "/warnings?k=20",
+      "requests": 200,
+      "p50_ms": 1.6,
+      "p95_ms": 1.6,
+      "p99_ms": 2.4,
+      "max_ms": 2.7,
+      "mean_ms": 1.6
+    },
+    {
+      "endpoint": "/performance",
+      "requests": 200,
+      "p50_ms": 1.3,
+      "p95_ms": 1.4,
+      "p99_ms": 2.1,
+      "max_ms": 2.4,
+      "mean_ms": 1.4
+    }
+  ]
