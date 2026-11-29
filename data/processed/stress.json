@@ -1,0 +1,128 @@
+{
+ "month_scored": "2026-11",
+ "baseline": {
+  "top5": [
+   [
+    "Yobe",
+    "Oil (palm)",
+    0.209
+   ],
+   [
+    "Yobe",
+    "Bananas",
+    0.171
+   ],
+   [
+    "Borno",
+    "Spinach",
+    0.168
+   ],
+   [
+    "Borno",
+    "Oil (vegetable)",
+    0.165
+   ],
+   [
+    "Yobe",
+    "Rice (imported)",
+    0.161
+   ]
+  ],
+  "coverage": {
+   "pairs": 52,
+   "recent_median_pairs": 52.0,
+   "partial": true,
+   "share_of_normal": 0.718,
+   "markets": 14,
+   "recent_median_markets": 19.5,
+   "market_share_of_normal": 0.718
+  }
+ },
+ "faults": {
+  "half the markets stop reporting": {
+   "survived": true,
+   "kept_of_top5": 1,
+   "new_top_pick": "Yobe Spinach",
+   "new_top_score": 0.753,
+   "score_change": 0.544,
+   "flagged_partial": true,
+   "coverage": {
+    "pairs": 52,
+    "recent_median_pairs": 52.0,
+    "partial": true,
+    "share_of_normal": 0.359,
+    "markets": 7,
+    "recent_median_markets": 19.5,
+    "market_share_of_normal": 0.359
+   }
+  },
+  "all prices 20% higher (devaluation)": {
+   "survived": true,
+   "kept_of_top5": 4,
+   "new_top_pick": "Yobe Oil (palm)",
+   "new_top_score": 0.611,
+   "score_change": 0.402,
+   "flagged_partial": true,
+   "coverage": {
+    "pairs": 52,
+    "recent_median_pairs": 52.0,
+    "partial": true,
+    "share_of_normal": 0.718,
+    "markets": 14,
+    "recent_median_markets": 19.5,
+    "market_share_of_normal": 0.718
+   }
+  },
+  "one commodity disappears": {
+   "survived": true,
+   "kept_of_top5": 5,
+   "new_top_pick": "Yobe Oil (palm)",
+   "new_top_score": 0.209,
+   "score_change": 0.0,
+   "flagged_partial": true,
+   "coverage": {
+    "pairs": 50,
+    "recent_median_pairs": 52.0,
+    "partial": true,
+    "share_of_normal": 0.718,
+    "markets": 14,
+    "recent_median_markets": 19.5,
+    "market_share_of_normal": 0.718
+   }
+  },
+  "the feed freezes (month repeats)": {
+   "survived": true,
+   "kept_of_top5": 2,
+   "new_top_pick": "Borno Onions",
+   "new_top_score": 0.148,
+   "score_change": -0.061,
+   "flagged_partial": false,
+   "coverage": {
+    "pairs": 52,
+    "recent_median_pairs": 52.0,
+    "partial": false,
+    "share_of_normal": 1.0,
+    "markets": 19,
+    "recent_median_markets": 19.5,
+    "market_share_of_normal": 0.974
+   }
+  },
+  "one price entered 12x too high": {
+   "survived": true,
+   "kept_of_top5": 5,
+   "new_top_pick": "Yobe Oil (palm)",
+   "new_top_score": 0.209,
+   "score_change": 0.0,
+   "flagged_partial": true,
+   "coverage": {
+    "pairs": 52,
+    "recent_median_pairs": 52.0,
+    "partial": true,
+    "share_of_normal": 0.718,
+    "markets": 14,
+    "recent_median_markets": 19.5,
+    "market_share_of_normal": 0.718
+   }
+  }
+ }
+}

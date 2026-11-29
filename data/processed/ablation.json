@@ -1,0 +1,152 @@
+{
+ "full": {
+  "policy": "rolling",
+  "window_months": 48,
+  "months_evaluated": 46,
+  "total_rows": 2403,
+  "total_spikes": 559,
+  "pr_auc_pooled": 0.4919,
+  "precision_at_recall_80": 0.3214,
+  "top5_precision": 0.5217,
+  "top5_recall": 0.2147,
+  "base_rate": 0.2326,
+  "lift_top5": 2.243
+ },
+ "groups": {
+  "own price history": {
+   "policy": "rolling",
+   "window_months": 48,
+   "months_evaluated": 46,
+   "total_rows": 2403,
+   "total_spikes": 559,
+   "pr_auc_pooled": 0.3161,
+   "precision_at_recall_80": 0.2748,
+   "top5_precision": 0.3609,
+   "top5_recall": 0.1485,
+   "base_rate": 0.2326,
+   "lift_top5": 1.551,
+   "dropped": [
+    "mom_1m",
+    "mom_3m",
+    "yoy",
+    "dev_from_6m",
+    "dev_from_12m"
+   ],
+   "d_pr_auc": -0.1758,
+   "d_top5": -0.1608
+  },
+  "volatility": {
+   "policy": "rolling",
+   "window_months": 48,
+   "months_evaluated": 46,
+   "total_rows": 2403,
+   "total_spikes": 559,
+   "pr_auc_pooled": 0.4901,
+   "precision_at_recall_80": 0.328,
+   "top5_precision": 0.5565,
+   "top5_recall": 0.229,
+   "base_rate": 0.2326,
+   "lift_top5": 2.392,
+   "dropped": [
+    "volatility_6m"
+   ],
+   "d_pr_auc": -0.0018,
+   "d_top5": 0.0348
+  },
+  "seasonality": {
+   "policy": "rolling",
+   "window_months": 48,
+   "months_evaluated": 46,
+   "total_rows": 2403,
+   "total_spikes": 559,
+   "pr_auc_pooled": 0.4833,
+   "precision_at_recall_80": 0.3451,
+   "top5_precision": 0.513,
+   "top5_recall": 0.2111,
+   "base_rate": 0.2326,
+   "lift_top5": 2.205,
+   "dropped": [
+    "mom_same_month_last_year",
+    "month_sin",
+    "month_cos"
+   ],
+   "d_pr_auc": -0.0086,
+   "d_top5": -0.0087
+  },
+  "neighbouring states": {
+   "policy": "rolling",
+   "window_months": 48,
+   "months_evaluated": 46,
+   "total_rows": 2403,
+   "total_spikes": 559,
+   "pr_auc_pooled": 0.4878,
+   "precision_at_recall_80": 0.3207,
+   "top5_precision": 0.5174,
+   "top5_recall": 0.2129,
+   "base_rate": 0.2326,
+   "lift_top5": 2.224,
+   "dropped": [
+    "neighbour_mom_1m"
+   ],
+   "d_pr_auc": -0.0041,
+   "d_top5": -0.0043
+  },
+  "fuel cost": {
+   "policy": "rolling",
+   "window_months": 48,
+   "months_evaluated": 46,
+   "total_rows": 2403,
+   "total_spikes": 559,
+   "pr_auc_pooled": 0.4885,
+   "precision_at_recall_80": 0.3237,
+   "top5_precision": 0.5087,
+   "top5_recall": 0.2093,
+   "base_rate": 0.2326,
+   "lift_top5": 2.187,
+   "dropped": [
+    "fuel_mom_1m",
+    "fuel_mom_3m"
+   ],
+   "d_pr_auc": -0.0034,
+   "d_top5": -0.013
+  },
+  "missingness": {
+   "policy": "rolling",
+   "window_months": 48,
+   "months_evaluated": 46,
+   "total_rows": 2403,
+   "total_spikes": 559,
+   "pr_auc_pooled": 0.4923,
+   "precision_at_recall_80": 0.3263,
+   "top5_precision": 0.5,
+   "top5_recall": 0.2057,
+   "base_rate": 0.2326,
+   "lift_top5": 2.149,
+   "dropped": [
+    "gaps_last_6m",
+    "price_was_interpolated"
+   ],
+   "d_pr_auc": 0.0004,
+   "d_top5": -0.0217
+  },
+  "identity (state, food type)": {
+   "policy": "rolling",
+   "window_months": 48,
+   "months_evaluated": 46,
+   "total_rows": 2403,
+   "total_spikes": 559,
+   "pr_auc_pooled": 0.4901,
+   "precision_at_recall_80": 0.3287,
+   "top5_precision": 0.513,
+   "top5_recall": 0.2111,
+   "base_rate": 0.2326,
+   "lift_top5": 2.205,
+   "dropped": [
+    "state",
+    "food_type"
+   ],
+   "d_pr_auc": -0.0018,
+   "d_top5": -0.0087
+  }
+ }
+}
