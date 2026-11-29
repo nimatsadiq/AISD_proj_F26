@@ -596,6 +596,23 @@ false while that month is still running. Past months stay readable at
 `/warnings/{month}` with their outcomes, as the evidence behind the pending
 one. Input is validated by Pydantic: a malformed month returns 422.
 
+**Measured latency**, 200 requests per endpoint against the service on the
+instance itself (`bench_cloud.json`):
+
+| Endpoint | p50 | p95 | p99 |
+|---|---|---|---|
+| `/health` | 1.4 ms | 1.5 ms | 2.0 ms |
+| `/warnings` | 1.5 ms | 1.6 ms | 2.5 ms |
+| `/warnings?k=20` | 1.6 ms | 1.6 ms | 2.4 ms |
+| `/performance` | 1.3 ms | 1.5 ms | 2.4 ms |
+
+Single-digit milliseconds because the service does no modelling: it reads one
+small JSON file at startup and answers from memory. From outside AWS the same
+calls take about 250 ms, which is network travel to Stockholm rather than work
+done by the service. Running cost is about **$8.53/month** at `eu-north-1`
+on-demand rates, with training unmetered on GitHub Actions. Full breakdown in
+[DEPLOY.md](DEPLOY.md).
+
 The container holds no model, no scikit-learn and no training data. It reads a
 JSON file of precomputed answers, which is why it builds in twelve seconds and
 why a change in a modelling library cannot break the live service. Training
@@ -876,4 +893,3 @@ Known limitations, stated plainly:
   preceding six months and returns a caveat with the shortlist when the month
   is thin, rather than presenting it as equivalent to a complete one.
 - A frozen upstream feed is not detected. See the stress tests above.
-  
