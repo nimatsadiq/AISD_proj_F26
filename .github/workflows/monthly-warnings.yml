@@ -94,6 +94,17 @@ jobs:
         # nobody catches by reading the slide.
         run: python -m src.uncertainty
 
+      - name: Regenerate the data audit and the window comparison
+        # These two were the last things still running on an older data
+        # vintage. The feed, the intervals, the ablation and the stress tests
+        # all refreshed monthly while the diagnostics and the window-policy
+        # table stayed frozen at whenever someone last ran them by hand, so
+        # the repository reported two different row counts depending on which
+        # file you opened. Everything is on the same clock now.
+        run: |
+          python -m src.run_diagnostics
+          python -m src.rolling
+
       - name: Robustness audit
         # The ablation and the stress tests belong on the same clock as the
         # data. A feature that was worth nothing last year may be carrying the
@@ -145,6 +156,9 @@ jobs:
                      data/processed/dashboard_warnings.json \
                      data/processed/warning_reasons.json \
                      data/processed/uncertainty.json \
+                     data/processed/diagnostics.json \
+                     data/processed/rolling_comparison.json \
+                     data/processed/rolling_monthly.csv \
                      data/processed/ablation.json \
                      data/processed/stress.json \
                      data/processed/precision_log.csv
