@@ -160,7 +160,12 @@ def main(raw_path=RAW, out_path=OUT, seed=0):
             kept = _overlap(base_rows, rows)
             top = rows[0]
             results["faults"][name] = {
-                "survived": True,
+                # "completed", not "survived": this says the run did not raise,
+                # nothing more. Whether the system coped is `kept_of_top5` and
+                # `flagged_partial`, and by that measure several of these faults
+                # were plainly not survived.
+                "completed": True,
+                "survived": True,   # kept for backwards compatibility
                 "kept_of_top5": kept,
                 "new_top_pick": f"{top['state']} {top['commodity']}",
                 "new_top_score": top["score"],
@@ -171,7 +176,8 @@ def main(raw_path=RAW, out_path=OUT, seed=0):
             print(f"kept {kept}/5, top now {top['state']} {top['commodity']} "
                   f"({top['score']:.3f}), flagged={results['faults'][name]['flagged_partial']}")
         except Exception as exc:
-            results["faults"][name] = {"survived": False, "error": repr(exc)}
+            results["faults"][name] = {"completed": False, "survived": False,
+                                       "error": repr(exc)}
             print(f"CRASHED: {exc!r}")
 
     Path(out_path).parent.mkdir(parents=True, exist_ok=True)
@@ -180,7 +186,7 @@ def main(raw_path=RAW, out_path=OUT, seed=0):
     print(f"\n{'fault injected':38s} {'ran':>4s} {'kept':>5s} {'top moved':>10s} {'flagged':>8s}")
     print("-" * 70)
     for name, r in results["faults"].items():
-        if not r["survived"]:
+        if not r.get("completed", r.get("survived")):
             print(f"{name:38s} {'no':>4s} {'-':>5s} {'-':>10s} {'-':>8s}")
             continue
         print(f"{name:38s} {'yes':>4s} {str(r['kept_of_top5'])+'/5':>5s} "
