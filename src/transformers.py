@@ -324,11 +324,17 @@ class ShortGapInterpolator(BaseEstimator, TransformerMixin):
         if self.method == "linear":
             filler = lambda s: s.interpolate(limit=self.max_gap, limit_area="inside")
         elif self.method == "ffill":
-            # Backward-looking only: carry the last observed price forward,
-            # and only across a gap of at most `max_gap` months.
-            filler = lambda s: s.ffill(limit=self.max_gap).where(
-                s.notna() | s.bfill().notna()
-            )
+            # Backward-looking only, and now literally so. An earlier version
+            # guarded this with `.where(s.notna() | s.bfill().notna())` to avoid
+            # extending a series past its final observation. That guard worked,
+            # but it decided whether to fill by asking whether a LATER
+            # observation existed, which is the future deciding the past even
+            # though the value carried in was never from the future. Measured,
+            # it suppressed zero rows, because `PanelBuilder` already builds
+            # each series' grid between its own first and last observation, so
+            # there are no trailing gaps for it to act on. Removing it keeps the
+            # behaviour identical and the reasoning honest.
+            filler = lambda s: s.ffill(limit=self.max_gap)
         else:
             raise ValueError(f"unknown method {self.method!r}")
         filled = df.groupby(["state", "commodity"])["price"].transform(filler)
