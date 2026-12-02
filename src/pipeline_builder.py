@@ -91,7 +91,8 @@ def build_panel(raw, threshold=0.15, states=None, start="2016-01-01",
     return out
 
 
-def temporal_split(panel, train_end="2023-06-30", val_end="2024-12-31"):
+def temporal_split(panel, train_end="2023-06-30", val_end="2024-12-31",
+                   purge_months=1):
     """Forward chronological split.
 
     Random splitting is inadmissible here: price series are autocorrelated,
@@ -104,8 +105,20 @@ def temporal_split(panel, train_end="2023-06-30", val_end="2024-12-31"):
     """
     df = panel.dropna(subset=[TARGET]).copy()
     df["month"] = pd.to_datetime(df["month"])
-    train = df[df["month"] <= train_end]
-    val = df[(df["month"] > train_end) & (df["month"] <= val_end)]
+    train_end = pd.Timestamp(train_end)
+    val_end = pd.Timestamp(val_end)
+
+    # Purge one month at each boundary, for the same reason `rolling.py` does:
+    # the label on a row is computed from the NEXT month's price, so the last
+    # row before a boundary carries the outcome of the first month on the other
+    # side of it. Training on it hands the evaluation its own answer. The gap is
+    # one month because the label reaches exactly one month forward.
+    purge = pd.DateOffset(months=purge_months) if purge_months else None
+    train_cut = (train_end - purge) if purge else train_end
+    val_cut = (val_end - purge) if purge else val_end
+
+    train = df[df["month"] <= train_cut]
+    val = df[(df["month"] > train_end) & (df["month"] <= val_cut)]
     test = df[df["month"] > val_end]
     return train, val, test
 
