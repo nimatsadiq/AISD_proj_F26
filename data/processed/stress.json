@@ -40,6 +40,7 @@
  },
  "faults": {
   "half the markets stop reporting": {
+   "completed": true,
    "survived": true,
    "kept_of_top5": 1,
    "new_top_pick": "Yobe Spinach",
@@ -57,6 +58,7 @@
    }
   },
   "all prices 20% higher (devaluation)": {
+   "completed": true,
    "survived": true,
    "kept_of_top5": 4,
    "new_top_pick": "Yobe Oil (palm)",
@@ -74,6 +76,7 @@
    }
   },
   "one commodity disappears": {
+   "completed": true,
    "survived": true,
    "kept_of_top5": 5,
    "new_top_pick": "Yobe Oil (palm)",
@@ -91,6 +94,7 @@
    }
   },
   "the feed freezes (month repeats)": {
+   "completed": true,
    "survived": true,
    "kept_of_top5": 2,
    "new_top_pick": "Borno Onions",
@@ -108,6 +112,7 @@
    }
   },
   "one price entered 12x too high": {
+   "completed": true,
    "survived": true,
    "kept_of_top5": 5,
    "new_top_pick": "Yobe Oil (palm)",
