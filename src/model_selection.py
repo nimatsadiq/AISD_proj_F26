@@ -147,17 +147,31 @@ def run_scope(raw, states, label, k=50):
             pipe = set_positive_class_weight(build_tree_pipeline(), y_train)
         pipe.fit(train, y_train)
 
+        p_val = pipe.predict_proba(val)[:, 1]
         p_test = pipe.predict_proba(test)[:, 1]
         thr, val_r, val_p = _threshold_for_recall(pipe, val, y_val)
         pred = (p_test > thr).astype(int)
         top_k = np.argsort(-p_test)[:k]
+        top_k_val = np.argsort(-p_val)[:k]
 
+        # Validation metrics are the ones a model may be CHOSEN on. Test
+        # metrics are reported alongside them but must not drive the choice:
+        # selecting on a partition and then quoting it as held out makes the
+        # quoted number optimistic by exactly the amount the selection gained.
+        # An earlier version of this file reported test metrics only, which is
+        # why that distinction is now spelled out in the column names.
         rows.append({
             "scope": label,
             "model": name,
             "train_rows": int(len(train)),
+            "val_rows": int(len(val)),
             "test_rows": int(len(test)),
             "threshold": round(thr, 2),
+            # --- selection metrics, computed on VALIDATION ---
+            "val_pr_auc": round(float(average_precision_score(y_val, p_val)), 4),
+            "val_roc_auc": round(float(roc_auc_score(y_val, p_val)), 4),
+            f"val_precision_at_{k}": round(float(y_val.values[top_k_val].mean()), 4),
+            # --- reporting metrics, computed ONCE on TEST ---
             "recall": round(float(recall_score(y_test, pred)), 4),
             "precision": round(float(precision_score(y_test, pred, zero_division=0)), 4),
             "pr_auc": round(float(average_precision_score(y_test, p_test)), 4),
