@@ -4,8 +4,10 @@
 # is late enough that the previous month is usually available and early enough
 # to matter to a buyer. It pulls the latest price file from HDX, refits on
 # history, rescores every state-and-commodity pair, and commits the new
-# prediction store. The serving container reads that file, so a successful run
-# here is what makes the live endpoint current.
+# prediction store. Promoting that store to the live container is a
+# separate, manual rebuild: nothing here deploys itself. /health reports how
+# many months behind the serving copy is, so a forgotten rebuild is visible
+# rather than silent.
 #
 # The download step is the difference between a system that is current and one
 # that is current until somebody forgets. An earlier version of this workflow
